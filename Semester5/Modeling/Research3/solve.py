@@ -158,15 +158,26 @@ def plot_results(rows):
         ax.grid(alpha=.2)
     axs[0].legend(fontsize=8)
     save(fig,'servers')
-    fig, axs=plt.subplots(1,2,figsize=(10,3.5))
-    rr=[r for r in rows if r['group']=='load']
-    for ax,metrics,title in zip(axs,[['rho','utilization'],['wait','sojourn']],
-                               ['Предложенная и фактическая загрузка','Временные характеристики']):
+    fig, axs = plt.subplots(1, 2, figsize=(10, 3.5))
+    rr = [r for r in rows if r['group'] == 'load']
+    load_labels = {
+        'rho': 'Предложенная ρ',
+        'utilization': 'Фактическая U',
+        'wait': 'Ожидание W, с',
+        'sojourn': 'Пребывание T, с',
+    }
+    for ax, metrics, title, ylabel in zip(
+        axs,
+        [['rho', 'utilization'], ['wait', 'sojourn']],
+        ['Предложенная и фактическая загрузка', 'Временные характеристики'],
+        ['Загрузка', 'Время, с'],
+    ):
         for metric in metrics:
-            ax.plot([r['rho'] for r in rr],[r[metric] for r in rr],'o-',label=metric)
-        ax.set(title=title,xlabel='Предложенная нагрузка ρ')
-        ax.grid(alpha=.2); ax.legend()
-    save(fig,'load')
+            ax.plot([r['rho'] for r in rr], [r[metric] for r in rr], 'o-', label=load_labels[metric])
+        ax.set(title=title, xlabel='Предложенная нагрузка ρ', ylabel=ylabel)
+        ax.grid(alpha=.2)
+        ax.legend()
+    save(fig, 'load')
 
 
 def main(n, repeats):
@@ -220,6 +231,25 @@ def main(n, repeats):
                                       sojourn_std=float(np.mean([r['sojourn_std'] for r in rr])),
                                       reference_wait=float(ref),
                                       deviation_pct=float(100*(values.mean()/ref-1))))
+    # п. 2.2.2 (б): изменение интервала a при фиксированной длительности обслуживания b = a_УИР1 (rho=0.5 при k=2)
+    b_fixed = a
+    stabilization_fixed_b = []
+    for rho in [.1, .3, .5, .7, .9]:
+        a_cur = b_fixed / (2.0 * rho)
+        c = dict(k=2, capacity=7, a=a_cur, b=b_fixed, arrival='M', service='M', arrival_cv=cv)
+        series = {m: [] for m in checkpoints}
+        for rep in range(40):
+            for count in checkpoints:
+                result, _, _ = simulate(c, n=count, warmup=0, seed=400000 + rep, trace=trace)
+                series[count].append(result)
+        ref = float(np.mean([simulate(c, n=n, warmup=20_000, seed=2026000 + r, trace=trace)[0]['wait']
+                             for r in range(repeats)]))
+        tol = max(ref, 1.0) * 0.05
+        means = [(cnt, float(np.mean([r['wait'] for r in rr]))) for cnt, rr in series.items()]
+        settled = next((cnt for i, (cnt, _) in enumerate(means)
+                        if all(abs(w - ref) <= tol for _, w in means[i:])), None)
+        stabilization_fixed_b.append(dict(rho=rho, a=a_cur, b=b_fixed, n=settled,
+                                          reference_wait=ref, tolerance_seconds=tol))
     fig,axs=plt.subplots(1,3,figsize=(12,3.4))
     stabilization=[]
     for ax,law in zip(axs,['M','T','H2']):
@@ -285,14 +315,16 @@ def main(n, repeats):
               n=n,warmup=20_000,repeats=repeats,confidence=.95,
               trace=dict(n=len(trace),mean=a,cv=cv,h2=h2_parameters(a,cv)),
               experiments=summary,comparison=comparison,validation=validation,
-              stabilization=stabilization,buffer_limits=buffer_limits,
-              network_variant=None)
+              stabilization=stabilization,stabilization_fixed_b=stabilization_fixed_b,
+              buffer_limits=buffer_limits,
+              network_variant='33/3')
     (OUT/'data.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
     write_csv('experiments.csv',summary)
     write_csv('replicates.csv',raw)
     write_csv('comparison_research2.csv',comparison)
     write_csv('transient.csv',transient)
     write_csv('stabilization.csv',stabilization)
+    write_csv('stabilization_fixed_b.csv',stabilization_fixed_b)
     write_csv('validation.csv',validation)
     (ROOT/'models/trace.txt').write_text('\n'.join(f'{x:.3f}' for x in trace)+'\n')
     print(f'Готово: {len(configs)} вариантов, {repeats} повторов по {n} заявок.',flush=True)

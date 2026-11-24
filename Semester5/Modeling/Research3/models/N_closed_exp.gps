@@ -1,0 +1,54 @@
+* ЗСеМО (Модель M3, вариант 33/3), обслуживание в У3: Экспоненциальный
+* k = (2, 1, 1, 1); b = (4, 2.5, 14, 5) с; p10=p12=p13=p14=0.25; M = 8 заявок.
+Node1   STORAGE 2
+Node2   STORAGE 1
+Node3   STORAGE 1
+Node4   STORAGE 1
+NetStay TABLE M1,0,10,200
+U3Stay  TABLE P2,0,5,200
+Route   FUNCTION RN1,D4
+0.25,1/0.50,2/0.75,3/1.00,4
+
+        GENERATE ,,,8           ; генерация M=8 циркулирующих заявок
+Cycle   MARK                    ; начало цикла прохождения сети
+GoU1    QUEUE Q1
+        ENTER Node1
+        DEPART Q1
+        ADVANCE (Exponential(11,0,4))
+        LEAVE Node1
+        TRANSFER FN,Route       ; маршрутизация из У1: 0/У2/У3/У4
+        TRANSFER ,Done          ; p10=0.25 -> выход в «0»
+        TRANSFER ,GoU2          ; p12=0.25 -> У2
+        TRANSFER ,GoU3          ; p13=0.25 -> У3
+        TRANSFER ,GoU4          ; p14=0.25 -> У4
+
+GoU2    QUEUE Q2
+        ENTER Node2
+        DEPART Q2
+        ADVANCE (Exponential(12,0,2.5))
+        LEAVE Node2
+        TRANSFER ,GoU1
+
+GoU3    ASSIGN 1,AC1            ; метка входа в У3
+        QUEUE Q3
+        ENTER Node3
+        DEPART Q3
+        ADVANCE (Exponential(13,0,14))
+        LEAVE Node3
+        ASSIGN 2,(AC1-P1)
+        TABULATE U3Stay
+        TRANSFER ,GoU1
+
+GoU4    QUEUE Q4
+        ENTER Node4
+        DEPART Q4
+        ADVANCE (Exponential(15,0,5))
+        LEAVE Node4
+        TRANSFER ,GoU1
+
+Done    TABULATE NetStay        ; фиксация времени цикла в сети
+        SAVEVALUE Cycles+,1
+        TEST GE X$Cycles,40000,Cycle
+        TERMINATE 1
+
+        START 1
