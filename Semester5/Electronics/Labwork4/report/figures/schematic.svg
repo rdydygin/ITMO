@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="215" viewBox="0 0 600 215">
+  <title>Схема измерения статических характеристик HAT2168H</title>
+  <g fill="none" stroke="#1b2631" stroke-width="2.2" stroke-linejoin="round">
+    <!-- Источники и общий провод -->
+    <path d="M92 80 V39 H200 V128 H257 M92 126 V172 H505 V126 M505 80 V20 H305 V48"/>
+    <circle cx="92" cy="103" r="23"/><circle cx="505" cy="103" r="23"/>
+    <path d="M85 94 H99 M92 87 V101 M85 114 H99 M498 94 H512 M505 87 V101 M498 114 H512"/>
+    <!-- n-МОП с индуцированным каналом, подложка соединена с истоком -->
+    <path d="M257 128 H265 V64 M273 56 V72 M273 88 V104 M273 120 V136
+             M305 48 V64 H273 M273 128 H305 M305 96 V172 M305 96 H294"/>
+    <path d="M275 96 L294 91 V101 Z" fill="#1b2631"/>
+    <circle cx="305" cy="128" r="2" fill="#1b2631"/><circle cx="305" cy="172" r="3" fill="#1b2631"/>
+    <path d="M305 172 V189 M291 189 H319 M296 195 H314 M301 201 H309"/>
+    <path d="M327 23 V50 m-4 -7 l4 7 4 -7" stroke="#135d70"/>
+  </g>
+  <g fill="#1b2631" font-family="Arial, sans-serif" font-size="18">
+    <text x="35" y="108">V1</text><text x="540" y="108">V2</text>
+    <text x="328" y="100">M1</text><text x="328" y="123">HAT2168H</text>
+    <text x="213" y="119" font-size="15">З</text><text x="285" y="44" font-size="15">С</text><text x="282" y="156" font-size="15">И</text>
+    <text x="339" y="47" fill="#135d70">I<tspan baseline-shift="sub" font-size="13">с</tspan></text>
+  </g>
+</svg>
