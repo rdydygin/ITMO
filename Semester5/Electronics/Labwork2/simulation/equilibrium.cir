@@ -1,0 +1,9 @@
+* Variant 044. DC operating points of the RC and RL circuits at +6 V.
+V1 in 0 6
+R_RC in cap 80
+C1 cap 0 62.5u
+R_RL in coil 80
+L1 coil 0 400m Rser=0
+.op
+.options numdgt=15 plotwinsize=0
+.end
