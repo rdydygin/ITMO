@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350">
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#222"/>
+    </marker>
+  </defs>
+  <rect width="900" height="350" fill="white"/>
+  <style>
+    rect.blk { fill: #fafafa; stroke: #222; stroke-width: 1.8; }
+    rect.io  { fill: #efefef; stroke: #222; stroke-width: 1.6; }
+    path.wire { fill: none; stroke: #222; stroke-width: 1.6; marker-end: url(#arrow); }
+    text { fill: #222; font-family: "DejaVu Sans", sans-serif; font-size: 13px; text-anchor: middle; }
+    text.title { font-weight: bold; font-size: 13.5px; }
+    text.mono { font-family: "DejaVu Sans Mono", monospace; font-size: 11.5px; }
+    text.small { font-size: 11.5px; fill: #333; }
+  </style>
+
+  <!-- Left IOs -->
+  <rect class="io" x="18" y="34" width="146" height="54" rx="4"/>
+  <text class="title" x="91" y="56">GPIO_0 (J1)</text>
+  <text class="mono" x="91" y="75">pullup[15:0] → a</text>
+
+  <rect class="io" x="18" y="106" width="146" height="54" rx="4"/>
+  <text class="title" x="91" y="128">GPIO_1 (J2)</text>
+  <text class="mono" x="91" y="147">pullup[15:0] → b</text>
+
+  <rect class="io" x="18" y="182" width="146" height="54" rx="4"/>
+  <text class="title" x="91" y="204">Кнопки K2..K4</text>
+  <text class="small" x="91" y="223">режим / полярн. / пауза</text>
+
+  <rect class="io" x="18" y="258" width="146" height="54" rx="4"/>
+  <text class="title" x="91" y="280">CLK (50 МГц), K1</text>
+  <text class="mono" x="91" y="299">E1, RST_N (N13)</text>
+
+  <!-- Sync & Debounce & PLL -->
+  <rect class="blk" x="190" y="42" width="160" height="110" rx="4"/>
+  <text class="title" x="270" y="70">2-FF синхронизатор</text>
+  <text class="small" x="270" y="90">инверсия полярности</text>
+  <text class="mono" x="270" y="111">a_in[15:0]</text>
+  <text class="mono" x="270" y="126">b_in[15:0]</text>
+  <text class="small" x="270" y="143">(K3: перемычка = 1 / 0)</text>
+
+  <rect class="blk" x="190" y="182" width="160" height="54" rx="4"/>
+  <text class="title" x="270" y="204">Антидребезг</text>
+  <text class="small" x="270" y="223">и регистры режимов</text>
+
+  <rect class="blk" x="190" y="258" width="160" height="54" rx="4"/>
+  <text class="title" x="270" y="280">pll_100mhz + rst</text>
+  <text class="mono" x="270" y="299">50 МГц → 100 МГц</text>
+
+  <!-- Pipeline Core -->
+  <rect class="blk" x="380" y="42" width="176" height="110" rx="4"/>
+  <text class="title" x="468" y="72">function_pipeline</text>
+  <text class="small" x="468" y="94">y = a³ + ⌊√b⌋</text>
+  <text class="mono" x="468" y="115">35 стадий, II = 1</text>
+  <text class="mono" x="468" y="135">valid_in = ~hold</text>
+
+  <!-- Result latch + display mux -->
+  <rect class="blk" x="594" y="42" width="128" height="110" rx="4"/>
+  <text class="title" x="658" y="72">Фиксатор y</text>
+  <text class="small" x="658" y="93">и мультиплексор</text>
+  <text class="mono" x="658" y="114">0: y[31:0]</text>
+  <text class="mono" x="658" y="130">1: y[47:32]</text>
+  <text class="mono" x="658" y="146">2: a | b</text>
+
+  <!-- 7-seg controller -->
+  <rect class="blk" x="594" y="182" width="128" height="72" rx="4"/>
+  <text class="title" x="658" y="206">seg7_controller</text>
+  <text class="small" x="658" y="225">динамич. развёртка</text>
+  <text class="mono" x="658" y="243">~95 Гц (8 разрядов)</text>
+
+  <!-- Right Outputs -->
+  <rect class="io" x="756" y="176" width="126" height="84" rx="4"/>
+  <text class="title" x="819" y="202">Дисплей DP1+DP2</text>
+  <text class="mono" x="819" y="223">SEG_DATA[7:0]</text>
+  <text class="mono" x="819" y="242">SEG_SEL[7:0]</text>
+
+  <rect class="io" x="756" y="274" width="126" height="54" rx="4"/>
+  <text class="title" x="819" y="296">LED[3:0]</text>
+  <text class="small" x="819" y="315">режим + полярность</text>
+
+  <!-- Wires -->
+  <path class="wire" d="M164 61 H188"/>
+  <path class="wire" d="M164 133 H188"/>
+  <path class="wire" d="M164 209 H188"/>
+  <path class="wire" d="M164 285 H188"/>
+
+  <path class="wire" d="M350 97 H378"/>
+  <text class="mono" x="364" y="88">a, b</text>
+  <path class="wire" d="M556 97 H592"/>
+  <text class="mono" x="574" y="88">48</text>
+
+  <!-- a, b bypass to display mux -->
+  <path class="wire" d="M364 97 V20 H658 V40"/>
+  <circle cx="364" cy="97" r="2.8" fill="#222"/>
+  <text class="small" x="508" y="15">текущие входы a, b (экран 2)</text>
+
+  <!-- Mode/hold/polarity control lines -->
+  <path class="wire" d="M270 182 V154"/>
+  <path class="wire" d="M350 200 H468 V154"/>
+  <path class="wire" d="M350 214 H572 V128 H592"/>
+  <path class="wire" d="M350 228 H540 V301 H754"/>
+
+  <!-- Mux to seg7 to Display -->
+  <path class="wire" d="M658 152 V180"/>
+  <path class="wire" d="M722 218 H754"/>
+
+  <!-- Clock distribution label -->
+  <path class="wire" d="M350 285 H468 V154" stroke-dasharray="4,3"/>
+  <text class="mono" x="415" y="278">clk (100 МГц), rst</text>
+</svg>
