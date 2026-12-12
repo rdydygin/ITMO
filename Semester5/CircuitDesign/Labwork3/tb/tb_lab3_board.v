@@ -9,10 +9,6 @@ module tb_lab3_board;
     wire [3:0] led;
     wire [7:0] seg_data;
     wire [7:0] seg_sel;
-    wire [15:0] gpio0_zero;
-    reg  [15:0] gpio0_in = 16'hFFFF;
-    wire [15:0] gpio1_zero;
-    reg  [15:0] gpio1_in = 16'hFFFF;
 
     lab3_board #(
         .DEBOUNCE_BITS(3),
@@ -25,11 +21,7 @@ module tb_lab3_board;
         .KEY4_N(key4_n),
         .LED(led),
         .SEG_DATA(seg_data),
-        .SEG_SEL(seg_sel),
-        .GPIO_0_out_zero_value(gpio0_zero),
-        .GPIO_0_input_pullup(gpio0_in),
-        .GPIO_1_out_zero_value(gpio1_zero),
-        .GPIO_1_input_pullup(gpio1_in)
+        .SEG_SEL(seg_sel)
     );
 
     always #10 clk50 = ~clk50; // 50 MHz input oscillator
@@ -85,6 +77,18 @@ module tb_lab3_board;
         end
     endtask
 
+    task press_key2_and_key3;
+        begin
+            key2_n = 1'b0;
+            repeat (14) @(posedge dut.clk);
+            key3_n = 1'b0;
+            repeat (14) @(posedge dut.clk);
+            key3_n = 1'b1;
+            key2_n = 1'b1;
+            repeat (14) @(posedge dut.clk);
+        end
+    endtask
+
     // Capture a complete 8-digit scan frame from SEG_SEL/SEG_DATA and verify it
     task check_display(input [31:0] exp_digits, input [7:0] exp_blank, input [7:0] exp_dp);
         reg [7:0]  seen;
@@ -132,75 +136,77 @@ module tb_lab3_board;
     endtask
 
     initial begin
-        // Check GPIO zero reference rows
         #5;
-        if (gpio0_zero !== 16'd0 || gpio1_zero !== 16'd0)
-            $fatal(1, "GPIO out_zero_value must be 0");
         if (seg_sel !== 8'hFF || seg_data !== 8'hFF)
             $fatal(1, "Display must be blank during reset");
 
-        // Release reset and wait for PLL lock + pipeline fill
+        // Release reset and wait for PLL lock
         #25 rst_n = 1'b1;
         wait (dut.locked === 1'b1);
-        repeat (50) @(posedge dut.clk);
+        repeat (10) @(posedge dut.clk);
 
-        // Default polarity (jumper = 1): all open (0xFFFF) => a=0, b=0, y=0
+        // Initial state: VIEW_INPUT (LED0), a=0000, b=0000 -> 0000.0000
         if (led !== 4'b0001)
             $fatal(1, "Initial LED state mismatch: got %b", led);
-        check_display(32'h0000_0000, 8'b0000_0000, 8'b0000_0000);
+        check_display(32'h0000_0000, 8'b0000_0000, 8'b0001_0000);
 
-        // Set jumpers for a=3 (0x0003), b=15 (0x000F) -> y = 27 + 3 = 30 (0x0000001E)
-        gpio0_in = ~16'h0003;
-        gpio1_in = ~16'h000F;
-        repeat (45) @(posedge dut.clk);
+        // Enter a=3 (3x K2), b=9 (9x K3)
+        repeat (3) press_key2();
+        repeat (9) press_key3();
+        check_display(32'h0003_0009, 8'b0000_0000, 8'b0001_0000);
+
+        // Press K4 to run calculation: 3^3 + floor(sqrt(9)) = 27 + 3 = 30 (0x0000001E)
+        press_key4();
+        repeat (40) @(posedge dut.clk);
+        if (led !== 4'b0010)
+            $fatal(1, "Expected LED=0010 (VIEW_RES_LO), got %b", led);
         check_display(32'h0000_001E, 8'b0000_0000, 8'b0000_0000);
 
-        // Switch to direct pullup mode (KEY3): open pins = 1
-        gpio0_in = 16'hFFFF;
-        gpio1_in = 16'hFFFF;
-        press_key3();
-        repeat (45) @(posedge dut.clk);
-        // a = FFFF, b = FFFF -> y = FFFD_0003_00FE
-        if (led !== 4'b1001)
-            $fatal(1, "Expected LED=1001 in direct mode, got %b", led);
-        check_display(32'h0003_00FE, 8'b0000_0000, 8'b0000_0000);
+        // Press K4 to return to input: a=0003, b=0009 preserved
+        press_key4();
+        if (led !== 4'b0001)
+            $fatal(1, "Expected LED=0001 back in input mode, got %b", led);
+        check_display(32'h0003_0009, 8'b0000_0000, 8'b0001_0000);
 
-        // Mode 1 (KEY2): high 16 bits y[47:32] = FFFD on right 4 digits, left 4 blank
-        press_key2();
-        if (led !== 4'b1010)
-            $fatal(1, "Expected LED=1010 in high-word mode, got %b", led);
-        check_display(32'h0000_FFFD, 8'b1111_0000, 8'b0000_0000);
-
-        // Mode 2 (KEY2): inputs {a, b} = FFFF.FFFF with dot on digit 4
-        press_key2();
-        if (led !== 4'b1100)
-            $fatal(1, "Expected LED=1100 in inputs mode, got %b", led);
+        // Hold K2 + press K3 to load maximum operands FFFF.FFFF
+        press_key2_and_key3();
         check_display(32'hFFFF_FFFF, 8'b0000_0000, 8'b0001_0000);
 
-        // Back to Mode 0 (KEY2)
-        press_key2();
-        if (led !== 4'b1001)
-            $fatal(1, "Expected LED=1001 back in low-word mode, got %b", led);
+        // Press K4 to run: FFFF^3 + floor(sqrt(FFFF)) = FFFD_0003_00FE
+        press_key4();
+        repeat (40) @(posedge dut.clk);
+        // LED1 (res_lo) + LED3 (high bits nonzero)
+        if (led !== 4'b1010)
+            $fatal(1, "Expected LED=1010 for 48-bit result low word, got %b", led);
         check_display(32'h0003_00FE, 8'b0000_0000, 8'b0000_0000);
 
-        // Test Hold (KEY4): freeze display while changing GPIO inputs
-        press_key4();
-        gpio0_in = 16'h0000;
-        gpio1_in = 16'h0000;
-        repeat (55) @(posedge dut.clk);
-        check_display(32'h0003_00FE, 8'b0000_0000, 8'b0000_0001);
+        // Press K2 to inspect high 16 bits y[47:32] = FFFD
+        press_key2();
+        if (led !== 4'b1100)
+            $fatal(1, "Expected LED=1100 for 48-bit result high word, got %b", led);
+        check_display(32'h0000_FFFD, 8'b1111_0000, 8'b0000_0000);
 
-        // Release Hold (KEY4): display updates to 0
-        press_key4();
-        repeat (45) @(posedge dut.clk);
-        check_display(32'h0000_0000, 8'b0000_0000, 8'b0000_0000);
+        // Press K2 again to return to low word
+        press_key2();
+        if (led !== 4'b1010)
+            $fatal(1, "Expected LED=1010 back on low word, got %b", led);
+        check_display(32'h0003_00FE, 8'b0000_0000, 8'b0000_0000);
 
-        $display("PASS: lab3_board (GPIO input, 7-segment display, mode/polarity/hold buttons)");
+        // Hardware reset via K1 returns to 0000.0000
+        rst_n = 1'b0;
+        repeat (4) @(posedge dut.clk);
+        rst_n = 1'b1;
+        repeat (10) @(posedge dut.clk);
+        if (led !== 4'b0001)
+            $fatal(1, "Expected LED=0001 after reset, got %b", led);
+        check_display(32'h0000_0000, 8'b0000_0000, 8'b0001_0000);
+
+        $display("PASS: lab3_board (button input K2/K3, run K4, 7-segment display, 48-bit view, reset)");
         $finish;
     end
 
     initial begin
-        #50000;
+        #100000;
         $fatal(1, "Board simulation timeout");
     end
 endmodule

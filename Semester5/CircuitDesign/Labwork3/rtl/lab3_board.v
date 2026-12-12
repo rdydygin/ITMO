@@ -4,23 +4,15 @@ module lab3_board #(
     parameter integer DEBOUNCE_BITS = 20,
     parameter integer REFRESH_BITS  = 17
 ) (
-    input  wire        CLK,
-    input  wire        RST_N,
-    input  wire        KEY2_N,
-    input  wire        KEY3_N,
-    input  wire        KEY4_N,
-    output wire [3:0]  LED,
-    output wire [7:0]  SEG_DATA,
-    output wire [7:0]  SEG_SEL,
-    output wire [15:0] GPIO_0_out_zero_value,
-    input  wire [15:0] GPIO_0_input_pullup,
-    output wire [15:0] GPIO_1_out_zero_value,
-    input  wire [15:0] GPIO_1_input_pullup
+    input  wire       CLK,
+    input  wire       RST_N,
+    input  wire       KEY2_N,
+    input  wire       KEY3_N,
+    input  wire       KEY4_N,
+    output wire [3:0] LED,
+    output wire [7:0] SEG_DATA,
+    output wire [7:0] SEG_SEL
 );
-    // Drive the reference rows on J1 (GPIO_0) and J2 (GPIO_1) low so jumpers pull inputs to 0.
-    assign GPIO_0_out_zero_value = 16'd0;
-    assign GPIO_1_out_zero_value = 16'd0;
-
     wire clk, locked;
     pll_100mhz pll (.clk50(CLK), .clk100(clk), .locked(locked));
 
@@ -35,61 +27,81 @@ module lab3_board #(
             reset_pipe <= {reset_pipe[0], 1'b0};
     end
 
-    // Two-stage synchronizers for external GPIO inputs.
-    reg [15:0] gpio0_s0, gpio0_s1;
-    reg [15:0] gpio1_s0, gpio1_s1;
-
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
-            gpio0_s0 <= 16'hFFFF;
-            gpio0_s1 <= 16'hFFFF;
-            gpio1_s0 <= 16'hFFFF;
-            gpio1_s1 <= 16'hFFFF;
-        end else begin
-            gpio0_s0 <= GPIO_0_input_pullup;
-            gpio0_s1 <= gpio0_s0;
-            gpio1_s0 <= GPIO_1_input_pullup;
-            gpio1_s1 <= gpio1_s0;
-        end
-    end
-
     // Debounced control buttons.
-    wire key2_press, key3_press, key4_press;
+    wire key2_press, key2_held;
+    wire key3_press, key3_held;
+    wire key4_press, key4_held;
 
     button_debouncer #(.DEBOUNCE_BITS(DEBOUNCE_BITS)) db_key2 (
-        .clk(clk), .rst(rst), .btn_n(KEY2_N), .pressed(key2_press)
+        .clk(clk), .rst(rst), .btn_n(KEY2_N), .pressed(key2_press), .held(key2_held)
     );
     button_debouncer #(.DEBOUNCE_BITS(DEBOUNCE_BITS)) db_key3 (
-        .clk(clk), .rst(rst), .btn_n(KEY3_N), .pressed(key3_press)
+        .clk(clk), .rst(rst), .btn_n(KEY3_N), .pressed(key3_press), .held(key3_held)
     );
     button_debouncer #(.DEBOUNCE_BITS(DEBOUNCE_BITS)) db_key4 (
-        .clk(clk), .rst(rst), .btn_n(KEY4_N), .pressed(key4_press)
+        .clk(clk), .rst(rst), .btn_n(KEY4_N), .pressed(key4_press), .held(key4_held)
     );
 
-    // Display mode: 0 = y[31:0], 1 = y[47:32], 2 = {a, b}.
-    // gpio_direct: 0 = jumper sets bit to 1 (~pullup), 1 = open pin is 1 (pullup).
-    // hold: 0 = stream inputs every clock (II = 1), 1 = pause new requests and freeze display.
-    reg [1:0] disp_mode;
-    reg       gpio_direct;
-    reg       hold;
+    // Display modes:
+    //   VIEW_INPUT  (LED0): edit operands a.b on display; K2 -> a+1, K3 -> b+1, K2+K3 -> FFFF.FFFF, K4 -> run
+    //   VIEW_RES_LO (LED1): show y[31:0]; K2 -> toggle y[47:32], K4 -> back to input
+    //   VIEW_RES_HI (LED2): show y[47:32]; K2 -> toggle y[31:0], K4 -> back to input
+    localparam [1:0] VIEW_INPUT  = 2'd0;
+    localparam [1:0] VIEW_RES_LO = 2'd1;
+    localparam [1:0] VIEW_RES_HI = 2'd2;
+
+    reg [1:0]  view_mode;
+    reg [15:0] a_reg;
+    reg [15:0] b_reg;
+    reg        calc_start;
+
+    wire combo_max = (key2_press && key3_press) ||
+                     (key2_press && key3_held)  ||
+                     (key3_press && key2_held);
 
     always @(posedge clk or posedge rst) begin
         if (rst) begin
-            disp_mode   <= 2'd0;
-            gpio_direct <= 1'b0;
-            hold        <= 1'b0;
+            view_mode  <= VIEW_INPUT;
+            a_reg      <= 16'd0;
+            b_reg      <= 16'd0;
+            calc_start <= 1'b0;
         end else begin
-            if (key2_press)
-                disp_mode <= (disp_mode == 2'd2) ? 2'd0 : (disp_mode + 2'd1);
-            if (key3_press)
-                gpio_direct <= ~gpio_direct;
-            if (key4_press)
-                hold <= ~hold;
+            calc_start <= 1'b0;
+
+            case (view_mode)
+                VIEW_INPUT: begin
+                    if (key4_press) begin
+                        calc_start <= 1'b1;
+                        view_mode  <= VIEW_RES_LO;
+                    end else if (combo_max) begin
+                        a_reg <= 16'hFFFF;
+                        b_reg <= 16'hFFFF;
+                    end else begin
+                        if (key2_press)
+                            a_reg <= a_reg + 16'd1;
+                        if (key3_press)
+                            b_reg <= b_reg + 16'd1;
+                    end
+                end
+
+                VIEW_RES_LO: begin
+                    if (key4_press)
+                        view_mode <= VIEW_INPUT;
+                    else if (key2_press)
+                        view_mode <= VIEW_RES_HI;
+                end
+
+                VIEW_RES_HI: begin
+                    if (key4_press)
+                        view_mode <= VIEW_INPUT;
+                    else if (key2_press)
+                        view_mode <= VIEW_RES_LO;
+                end
+
+                default: view_mode <= VIEW_INPUT;
+            endcase
         end
     end
-
-    wire [15:0] a_in = gpio_direct ? gpio0_s1 : ~gpio0_s1;
-    wire [15:0] b_in = gpio_direct ? gpio1_s1 : ~gpio1_s1;
 
     wire        pipe_valid_out;
     wire [47:0] pipe_y;
@@ -97,9 +109,9 @@ module lab3_board #(
     function_pipeline calculator (
         .clk(clk),
         .rst(rst),
-        .valid_in(~hold),
-        .a(a_in),
-        .b(b_in),
+        .valid_in(calc_start),
+        .a(a_reg),
+        .b(b_reg),
         .valid_out(pipe_valid_out),
         .y(pipe_y)
     );
@@ -118,21 +130,21 @@ module lab3_board #(
     reg [7:0]  disp_dp;
 
     always @* begin
-        case (disp_mode)
-            2'd0: begin
+        case (view_mode)
+            VIEW_INPUT: begin
+                disp_digits = {a_reg, b_reg};
+                disp_blank  = 8'b0000_0000;
+                disp_dp     = 8'b0001_0000; // dot between a and b: aaaa.bbbb
+            end
+            VIEW_RES_LO: begin
                 disp_digits = result_q[31:0];
                 disp_blank  = 8'b0000_0000;
-                disp_dp     = {7'b0000_000, hold};
-            end
-            2'd1: begin
-                disp_digits = {16'd0, result_q[47:32]};
-                disp_blank  = 8'b1111_0000;
-                disp_dp     = {7'b0000_000, hold};
+                disp_dp     = 8'b0000_0000;
             end
             default: begin
-                disp_digits = {a_in, b_in};
-                disp_blank  = 8'b0000_0000;
-                disp_dp     = {3'b000, 1'b1, 3'b000, hold};
+                disp_digits = {16'd0, result_q[47:32]};
+                disp_blank  = 8'b1111_0000;
+                disp_dp     = 8'b0000_0000;
             end
         endcase
     end
@@ -147,8 +159,8 @@ module lab3_board #(
         .seg_sel(SEG_SEL)
     );
 
-    assign LED[0] = (disp_mode == 2'd0);
-    assign LED[1] = (disp_mode == 2'd1);
-    assign LED[2] = (disp_mode == 2'd2);
-    assign LED[3] = gpio_direct;
+    assign LED[0] = (view_mode == VIEW_INPUT);
+    assign LED[1] = (view_mode == VIEW_RES_LO);
+    assign LED[2] = (view_mode == VIEW_RES_HI);
+    assign LED[3] = (view_mode != VIEW_INPUT) && (result_q[47:32] != 16'd0);
 endmodule

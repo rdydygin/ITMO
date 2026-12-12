@@ -8,11 +8,14 @@ module button_debouncer #(
     input  wire clk,
     input  wire rst,
     input  wire btn_n,
-    output reg  pressed
+    output reg  pressed,
+    output wire held
 );
     reg sync_0, sync_1;
     reg stable;
     reg [DEBOUNCE_BITS-1:0] cnt;
+
+    assign held = ~stable;
 
     always @(posedge clk or posedge rst) begin
         if (rst) begin
