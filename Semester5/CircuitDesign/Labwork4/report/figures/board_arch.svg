@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="310" viewBox="0 0 900 310">
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#222"/>
+    </marker>
+    <marker id="arrow-start" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M8 0L0 4L8 8Z" fill="#222"/>
+    </marker>
+  </defs>
+  <rect width="900" height="310" fill="white"/>
+  <style>
+    rect.blk { fill: #fafafa; stroke: #222; stroke-width: 1.8; }
+    rect.io  { fill: #efefef; stroke: #222; stroke-width: 1.6; }
+    path.wire { fill: none; stroke: #222; stroke-width: 1.6; marker-end: url(#arrow); }
+    path.biwire { fill: none; stroke: #222; stroke-width: 1.6; marker-start: url(#arrow-start); marker-end: url(#arrow); }
+    text { fill: #222; font-family: "DejaVu Sans", sans-serif; font-size: 13px; text-anchor: middle; }
+    text.title { font-weight: bold; font-size: 13.5px; }
+    text.mono { font-family: "DejaVu Sans Mono", monospace; font-size: 11.5px; }
+    text.small { font-size: 11.5px; fill: #333; }
+  </style>
+
+  <!-- Left IOs -->
+  <rect class="io" x="14" y="34" width="164" height="62" rx="4"/>
+  <text class="title" x="96" y="58">Кнопки K2, K3</text>
+  <text class="small" x="96" y="77">выбор Slave / вектора</text>
+
+  <rect class="io" x="14" y="118" width="164" height="62" rx="4"/>
+  <text class="title" x="96" y="142">Кнопка K4</text>
+  <text class="small" x="96" y="161">пуск обмена / возврат</text>
+
+  <rect class="io" x="14" y="210" width="164" height="62" rx="4"/>
+  <text class="title" x="96" y="234">CLK (50 МГц), K1</text>
+  <text class="mono" x="96" y="253">E1, RST_N (N13)</text>
+
+  <!-- Debounce + Sequencer FSM + PLL -->
+  <rect class="blk" x="206" y="34" width="184" height="146" rx="4"/>
+  <text class="title" x="298" y="60">Антидребезг и</text>
+  <text class="title" x="298" y="78">FSM-секвенсор шины</text>
+  <text class="mono" x="298" y="102">dev_sel (0..2)</text>
+  <text class="mono" x="298" y="120">vec_idx (0..7)</text>
+  <text class="small" x="298" y="142">WR ARG → WR CTRL</text>
+  <text class="small" x="298" y="160">RD STAT → RD RES</text>
+
+  <rect class="blk" x="206" y="210" width="184" height="62" rx="4"/>
+  <text class="title" x="298" y="234">pll_100mhz + rst</text>
+  <text class="mono" x="298" y="253">50 МГц → 100 МГц</text>
+
+  <!-- System top -->
+  <rect class="blk" x="424" y="34" width="212" height="146" rx="4"/>
+  <text class="title" x="530" y="60">top (системная шина)</text>
+  <text class="mono" x="530" y="84">bus_master</text>
+  <text class="mono" x="530" y="104">bus_interconnect</text>
+  <text class="small" x="530" y="128">S0: ЛР1 | S1: ЛР2 | S2: ЛР3</text>
+  <text class="mono" x="530" y="152">0x00..0x5F</text>
+
+  <!-- Display & LEDs -->
+  <rect class="blk" x="668" y="34" width="216" height="82" rx="4"/>
+  <text class="title" x="776" y="60">seg7_controller</text>
+  <text class="small" x="776" y="80">Дисплей DP1 + DP2 (8 hex)</text>
+  <text class="mono" x="776" y="99">вход / RES_LO / RES_HI</text>
+
+  <rect class="io" x="668" y="138" width="216" height="72" rx="4"/>
+  <text class="title" x="776" y="164">LED0..LED3</text>
+  <text class="small" x="776" y="184">LED0..2: S0/S1/S2</text>
+  <text class="small" x="776" y="200">LED3: режим результата</text>
+
+  <!-- Wires -->
+  <path class="wire" d="M 178 65 L 206 65"/>
+  <path class="wire" d="M 178 149 L 206 149"/>
+  <path class="wire" d="M 178 241 L 206 241"/>
+  <path class="biwire" d="M 390 107 L 424 107"/>
+  <path class="wire" d="M 298 210 L 298 180"/>
+  <path class="wire" d="M 390 241 L 530 241 L 530 180"/>
+  <path class="wire" d="M 636 75 L 668 75"/>
+  <path class="wire" d="M 298 180 L 298 196 L 650 196 L 650 174 L 668 174"/>
+</svg>

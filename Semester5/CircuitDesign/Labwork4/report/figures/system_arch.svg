@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470">
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#222"/>
+    </marker>
+    <marker id="arrow-start" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M8 0L0 4L8 8Z" fill="#222"/>
+    </marker>
+  </defs>
+  <rect width="880" height="470" fill="white"/>
+  <style>
+    rect.frame   { fill: none; stroke: #666; stroke-width: 1.5; stroke-dasharray: 6,4; }
+    rect.master  { fill: #eef4fb; stroke: #2b5c8f; stroke-width: 1.8; }
+    rect.inter   { fill: #f3effa; stroke: #5a3e8c; stroke-width: 1.8; }
+    rect.wrap    { fill: #fafafa; stroke: #2f6f5e; stroke-width: 1.6; }
+    rect.slave   { fill: #e8f4f0; stroke: #2f6f5e; stroke-width: 1.4; }
+    rect.blk     { fill: #ffffff; stroke: #333; stroke-width: 1.4; }
+    path.wire    { fill: none; stroke: #222; stroke-width: 1.6; marker-end: url(#arrow); }
+    path.biwire  { fill: none; stroke: #222; stroke-width: 1.6; marker-start: url(#arrow-start); marker-end: url(#arrow); }
+    text         { fill: #222; font-family: "DejaVu Sans", sans-serif; font-size: 13px; text-anchor: middle; }
+    text.title   { font-weight: bold; font-size: 14px; }
+    text.mono    { font-family: "DejaVu Sans Mono", monospace; font-size: 11.5px; }
+    text.small   { font-size: 11.5px; fill: #333; }
+    text.left    { text-anchor: start; }
+  </style>
+
+  <!-- Outer top.sv frame -->
+  <rect class="frame" x="14" y="14" width="852" height="442" rx="8"/>
+  <text class="mono left" x="28" y="34">top.sv (единый тактовый домен clk = 100 МГц, синхронный сброс rst)</text>
+
+  <!-- bus_master -->
+  <rect class="master" x="270" y="48" width="340" height="62" rx="6"/>
+  <text class="title" x="440" y="72">bus_master</text>
+  <text class="mono" x="440" y="92">req_valid/write/addr/wdata ↔ resp_valid/rdata</text>
+
+  <!-- Master <-> Interconnect wires -->
+  <path class="wire" d="M 380 110 L 380 144"/>
+  <path class="wire" d="M 500 144 L 500 110"/>
+  <text class="mono" style="text-anchor: end;" x="368" y="132">addr[7:0], wdata[31:0], write, valid</text>
+  <text class="mono left" x="512" y="132">rdata[31:0]</text>
+
+  <!-- bus_interconnect -->
+  <rect class="inter" x="44" y="144" width="792" height="54" rx="6"/>
+  <text class="title" x="440" y="168">bus_interconnect</text>
+  <text class="small" x="440" y="187">Дешифрация addr[7:5], маршрутизация запросов и регистровый мультиплексор rdata (0x60–0xFF → 0)</text>
+
+  <!-- Interconnect <-> Slaves wires -->
+  <path class="biwire" d="M 164 198 L 164 232"/>
+  <path class="biwire" d="M 440 198 L 440 232"/>
+  <path class="biwire" d="M 716 198 L 716 232"/>
+  <text class="mono left" x="174" y="220">0x00–0x1F</text>
+  <text class="mono left" x="450" y="220">0x20–0x3F</text>
+  <text class="mono left" x="726" y="220">0x40–0x5F</text>
+
+  <!-- Slave 0: lab1_wrapper -->
+  <rect class="wrap" x="44" y="232" width="240" height="208" rx="6"/>
+  <text class="title" x="164" y="254">lab1_wrapper</text>
+  <rect class="slave" x="62" y="264" width="204" height="36" rx="4"/>
+  <text class="mono" x="164" y="287">bus_slave (BASE=0x00)</text>
+  <path class="biwire" d="M 164 300 L 164 316"/>
+  <rect class="blk" x="62" y="316" width="204" height="46" rx="4"/>
+  <text class="small" x="164" y="335">Регистры и управление</text>
+  <text class="mono" x="164" y="352">CTRL, STATUS, D, SEL, RES</text>
+  <path class="biwire" d="M 164 362 L 164 378"/>
+  <rect class="blk" x="62" y="378" width="204" height="48" rx="4"/>
+  <text class="title" x="164" y="399">ЛР № 1: boe_registered</text>
+  <text class="small" x="164" y="416">Демультиплексор 1→2 (8 бит)</text>
+
+  <!-- Slave 1: lab2_wrapper -->
+  <rect class="wrap" x="320" y="232" width="240" height="208" rx="6"/>
+  <text class="title" x="440" y="254">lab2_wrapper</text>
+  <rect class="slave" x="338" y="264" width="204" height="36" rx="4"/>
+  <text class="mono" x="440" y="287">bus_slave (BASE=0x20)</text>
+  <path class="biwire" d="M 440 300 L 440 316"/>
+  <rect class="blk" x="338" y="316" width="204" height="46" rx="4"/>
+  <text class="small" x="440" y="335">Регистры и управление</text>
+  <text class="mono" x="440" y="352">CTRL, STAT, A, B, LO, HI</text>
+  <path class="biwire" d="M 440 362 L 440 378"/>
+  <rect class="blk" x="338" y="378" width="204" height="48" rx="4"/>
+  <text class="title" x="440" y="399">ЛР № 2: function_multicycle</text>
+  <text class="small" x="440" y="416">y = a³ + ⌊√b⌋ (38 тактов)</text>
+
+  <!-- Slave 2: lab3_wrapper -->
+  <rect class="wrap" x="596" y="232" width="240" height="208" rx="6"/>
+  <text class="title" x="716" y="254">lab3_wrapper</text>
+  <rect class="slave" x="614" y="264" width="204" height="36" rx="4"/>
+  <text class="mono" x="716" y="287">bus_slave (BASE=0x40)</text>
+  <path class="biwire" d="M 716 300 L 716 316"/>
+  <rect class="blk" x="614" y="316" width="204" height="46" rx="4"/>
+  <text class="small" x="716" y="335">Регистры и управление</text>
+  <text class="mono" x="716" y="352">CTRL, STAT, A, B, LO, HI</text>
+  <path class="biwire" d="M 716 362 L 716 378"/>
+  <rect class="blk" x="614" y="378" width="204" height="48" rx="4"/>
+  <text class="title" x="716" y="399">ЛР № 3: function_pipeline</text>
+  <text class="small" x="716" y="416">y = a³ + ⌊√b⌋ (35 ст., II=1)</text>
+</svg>

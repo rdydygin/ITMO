@@ -1,0 +1,83 @@
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE6F17C8
+set_global_assignment -name TOP_LEVEL_ENTITY lab4_board
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name LAST_QUARTUS_VERSION "21.1.1 Lite Edition"
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 2
+set_global_assignment -name GENERATE_RBF_FILE ON
+set_global_assignment -name ON_CHIP_BITSTREAM_DECOMPRESSION OFF
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+
+# Labwork 4 system bus and board wrapper (SystemVerilog)
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/lab4_board.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/bus_master.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/bus_slave.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/bus_interconnect.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/lab1_wrapper.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/lab2_wrapper.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/lab3_wrapper.sv
+
+# Unmodified computational cores from Labworks 1-3
+set_global_assignment -name VERILOG_FILE ../../Labwork1/rtl/boe_assign.v
+set_global_assignment -name VERILOG_FILE ../../Labwork1/rtl/boe_param.v
+set_global_assignment -name VERILOG_FILE ../../Labwork1/rtl/result_register.v
+set_global_assignment -name VERILOG_FILE ../../Labwork1/rtl/boe_registered.v
+
+set_global_assignment -name VERILOG_FILE ../../Labwork2/rtl/mul_multicycle.v
+set_global_assignment -name VERILOG_FILE ../../Labwork2/rtl/sqrt_multicycle.v
+set_global_assignment -name VERILOG_FILE ../../Labwork2/rtl/add_multicycle.v
+set_global_assignment -name VERILOG_FILE ../../Labwork2/rtl/function_multicycle.v
+
+set_global_assignment -name VERILOG_FILE ../../Labwork3/rtl/mul_pipeline.v
+set_global_assignment -name VERILOG_FILE ../../Labwork3/rtl/sqrt_pipeline.v
+set_global_assignment -name VERILOG_FILE ../../Labwork3/rtl/add_pipeline.v
+set_global_assignment -name VERILOG_FILE ../../Labwork3/rtl/function_pipeline.v
+
+# Board peripherals (PLL 50 -> 100 MHz, debouncer, 7-segment display)
+set_global_assignment -name VERILOG_FILE ../../Labwork3/rtl/seg7_controller.v
+set_global_assignment -name VERILOG_FILE ../../Labwork3/rtl/button_debouncer.v
+set_global_assignment -name VERILOG_FILE ../../Labwork3/rtl/pll_100mhz.v
+
+set_global_assignment -name SDC_FILE lab4.sdc
+
+# Clock and buttons (active-low)
+set_location_assignment PIN_E1  -to CLK
+set_location_assignment PIN_N13 -to RST_N
+set_location_assignment PIN_M15 -to KEY2_N
+set_location_assignment PIN_M16 -to KEY3_N
+set_location_assignment PIN_E16 -to KEY4_N
+
+# LEDs (active-high, matching silkscreen LED0..LED3)
+set_location_assignment PIN_E10 -to LED[0]
+set_location_assignment PIN_F9  -to LED[1]
+set_location_assignment PIN_C9  -to LED[2]
+set_location_assignment PIN_D9  -to LED[3]
+
+# 8-digit common-anode 7-segment display (active-low)
+# SEG_DATA[7:0] = {a, b, c, d, e, f, g, dp}
+set_location_assignment PIN_R16 -to SEG_DATA[0]
+set_location_assignment PIN_N15 -to SEG_DATA[1]
+set_location_assignment PIN_N12 -to SEG_DATA[2]
+set_location_assignment PIN_P15 -to SEG_DATA[3]
+set_location_assignment PIN_T15 -to SEG_DATA[4]
+set_location_assignment PIN_P16 -to SEG_DATA[5]
+set_location_assignment PIN_N16 -to SEG_DATA[6]
+set_location_assignment PIN_R14 -to SEG_DATA[7]
+
+# SEG_SEL[7] = leftmost digit (DP1 D1), SEG_SEL[0] = rightmost digit (DP2 D4)
+set_location_assignment PIN_D1  -to SEG_SEL[0]
+set_location_assignment PIN_E6  -to SEG_SEL[1]
+set_location_assignment PIN_M11 -to SEG_SEL[2]
+set_location_assignment PIN_P11 -to SEG_SEL[3]
+set_location_assignment PIN_N11 -to SEG_SEL[4]
+set_location_assignment PIN_M10 -to SEG_SEL[5]
+set_location_assignment PIN_P9  -to SEG_SEL[6]
+set_location_assignment PIN_N9  -to SEG_SEL[7]
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to *
+set_instance_assignment -name CURRENT_STRENGTH_NEW "8MA" -to LED[*]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "8MA" -to SEG_DATA[*]
+set_instance_assignment -name CURRENT_STRENGTH_NEW "8MA" -to SEG_SEL[*]
