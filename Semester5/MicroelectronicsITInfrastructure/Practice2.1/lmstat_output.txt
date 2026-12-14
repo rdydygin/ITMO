@@ -1,0 +1,161 @@
+lmutil - Copyright (c) 1989-2024 Flexera. All Rights Reserved.
+Flexible License Manager status on Mon 7/27/2026 09:00
+
+License server status: 27000@license-server.example.com
+    License file(s) on license-server.example.com: /opt/licenses/synopsys.lic:
+    License file(s) on license-server.example.com: /opt/licenses/cadence.lic:
+    License file(s) on license-server.example.com: /opt/licenses/siemens.lic:
+
+license-server.example.com: license server UP (MASTER) v11.19.6
+
+Vendor daemon status (on license-server.example.com):
+   snpslmd: UP v11.19.6
+   cdslmd: UP v11.19.6
+   saltd: UP v11.19.6
+
+Feature usage info:
+
+Users of VCS:  (Total of 20 licenses issued;  Total of 18 licenses in use)
+
+  "VCS" v2024.06, vendor: snpslmd
+  floating license
+
+    ivanov host-rtl-01 ivanov (v2024.06) (license-server/27000 101), start Mon 7/27 08:12
+    petrov host-rtl-02 petrov (v2024.06) (license-server/27000 102), start Mon 7/27 08:15
+    sidorov host-rtl-03 sidorov (v2024.06) (license-server/27000 103), start Mon 7/27 08:20
+    kuznetsov host-ver-01 kuznetsov (v2024.06) (license-server/27000 104), start Mon 7/27 08:25
+    smirnov host-ver-02 smirnov (v2024.06) (license-server/27000 105), start Mon 7/27 08:30
+    volkov host-ver-03 volkov (v2024.06) (license-server/27000 106), start Mon 7/27 08:35
+    morozov host-ver-04 morozov (v2024.06) (license-server/27000 107), start Mon 7/27 08:40
+    novikov host-ver-05 novikov (v2024.06) (license-server/27000 108), start Mon 7/27 08:45
+    fedorov host-ver-06 fedorov (v2024.06) (license-server/27000 109), start Mon 7/27 08:50
+    mikhailov host-ver-07 mikhailov (v2024.06) (license-server/27000 110), start Mon 7/27 08:55
+    alekseev host-ver-08 alekseev (v2024.06) (license-server/27000 111), start Mon 7/27 09:00
+    lebedev host-ver-09 lebedev (v2024.06) (license-server/27000 112), start Fri 7/24 17:30
+    sokolov host-ver-10 sokolov (v2024.06) (license-server/27000 113), start Fri 7/24 18:15
+    pavlov host-ver-11 pavlov (v2024.06) (license-server/27000 114), start Sat 7/25 11:00
+    semonov host-ver-12 semonov (v2024.06) (license-server/27000 115), start Mon 7/27 07:55
+    gusev host-ver-13 gusev (v2024.06) (license-server/27000 116), start Mon 7/27 08:05
+    belov host-ver-14 belov (v2024.06) (license-server/27000 117), start Mon 7/27 08:10
+    orlov host-ver-15 orlov (v2024.06) (license-server/27000 118), start Mon 7/27 08:18
+
+
+Users of Xcelium:  (Total of 15 licenses issued;  Total of 15 licenses in use)
+
+  "Xcelium" v2024.09, vendor: cdslmd
+  floating license
+
+    alexandrov host-ver-16 alexandrov (v2024.09) (license-server/27000 201), start Mon 7/27 08:00
+    dmitriev host-ver-17 dmitriev (v2024.09) (license-server/27000 202), start Mon 7/27 08:02
+    egorov host-ver-18 egorov (v2024.09) (license-server/27000 203), start Mon 7/27 08:04
+    zaitsev host-ver-19 zaitsev (v2024.09) (license-server/27000 204), start Mon 7/27 08:06
+    ilyin host-ver-20 ilyin (v2024.09) (license-server/27000 205), start Mon 7/27 08:08
+    kozlov host-ver-21 kozlov (v2024.09) (license-server/27000 206), start Mon 7/27 08:10
+    leonov host-ver-22 leonov (v2024.09) (license-server/27000 207), start Mon 7/27 08:12
+    maksimov host-ver-23 maksimov (v2024.09) (license-server/27000 208), start Mon 7/27 08:14
+    nikolaev host-ver-24 nikolaev (v2024.09) (license-server/27000 209), start Mon 7/27 08:16
+    oreshkin host-ver-25 oreshkin (v2024.09) (license-server/27000 210), start Mon 7/27 08:18
+    popov host-ver-26 popov (v2024.09) (license-server/27000 211), start Mon 7/27 08:20
+    romanov host-ver-27 romanov (v2024.09) (license-server/27000 212), start Mon 7/27 08:22
+    stepanov host-ver-28 stepanov (v2024.09) (license-server/27000 213), start Mon 7/27 08:24
+    timofeev host-ver-29 timofeev (v2024.09) (license-server/27000 214), start Mon 7/27 08:26
+    ulyanov host-ver-30 ulyanov (v2024.09) (license-server/27000 215), start Mon 7/27 08:28
+
+
+Users of Calibre:  (Total of 8 licenses issued;  Total of 5 licenses in use)
+
+  "Calibre" v2024.03, vendor: saltd
+  floating license
+
+    vasiliev host-pd-01 vasiliev (v2024.03) (license-server/27000 301), start Mon 7/27 07:45
+    zhukov host-pd-02 zhukov (v2024.03) (license-server/27000 302), start Mon 7/27 07:50
+    zolotov host-pd-03 zolotov (v2024.03) (license-server/27000 303), start Mon 7/27 07:55
+    karpov host-pd-04 karpov (v2024.03) (license-server/27000 304), start Mon 7/27 08:00
+    mironov host-pd-05 mironov (v2024.03) (license-server/27000 305), start Fri 7/24 16:20
+
+
+Users of PrimeTime:  (Total of 6 licenses issued;  Total of 6 licenses in use)
+
+  "PrimeTime" v2024.06, vendor: snpslmd
+  floating license
+
+    nikitin host-pd-06 nikitin (v2024.06) (license-server/27000 401), start Mon 7/27 07:30
+    olegov host-pd-07 olegov (v2024.06) (license-server/27000 402), start Mon 7/27 07:35
+    pavlov2 host-pd-08 pavlov2 (v2024.06) (license-server/27000 403), start Mon 7/27 07:40
+    qwerty host-pd-09 qwerty (v2024.06) (license-server/27000 404), start Mon 7/27 07:45
+    ivanova host-pd-10 ivanova (v2024.06) (license-server/27000 405), start Mon 7/27 07:50
+    petrova host-pd-11 petrova (v2024.06) (license-server/27000 406), start Mon 7/27 07:55
+
+
+Users of Innovus:  (Total of 12 licenses issued;  Total of 4 licenses in use)
+
+  "Innovus" v2024.09, vendor: cdslmd
+  floating license
+
+    sidorova host-pd-12 sidorova (v2024.09) (license-server/27000 501), start Mon 7/27 08:30
+    kuznetsova host-pd-13 kuznetsova (v2024.09) (license-server/27000 502), start Mon 7/27 08:35
+    smirnova host-pd-14 smirnova (v2024.09) (license-server/27000 503), start Mon 7/27 08:40
+    volkova host-pd-15 volkova (v2024.09) (license-server/27000 504), start Mon 7/27 08:45
+
+
+Users of Virtuoso:  (Total of 5 licenses issued;  Total of 5 licenses in use)
+
+  "Virtuoso" v2024.06, vendor: cdslmd
+  floating license
+
+    morozova host-pd-16 morozova (v2024.06) (license-server/27000 601), start Mon 7/27 08:00
+    novikova host-pd-17 novikova (v2024.06) (license-server/27000 602), start Mon 7/27 08:05
+    fedorova host-pd-18 fedorova (v2024.06) (license-server/27000 603), start Mon 7/27 08:10
+    mikhailova host-pd-19 mikhailova (v2024.06) (license-server/27000 604), start Mon 7/27 08:15
+    alekseeva host-pd-20 alekseeva (v2024.06) (license-server/27000 605), start Mon 7/27 08:20
+
+
+Users of Questa:  (Total of 4 licenses issued;  Total of 2 licenses in use)
+
+  "Questa" v2024.03, vendor: saltd
+  floating license
+
+    lebedev2 host-ver-31 lebedev2 (v2024.03) (license-server/27000 701), start Mon 7/27 08:50
+    sokolova host-ver-32 sokolova (v2024.03) (license-server/27000 702), start Mon 7/27 08:55
+
+
+Users of DesignCompiler:  (Total of 10 licenses issued;  Total of 10 licenses in use)
+
+  "DesignCompiler" v2024.06, vendor: snpslmd
+  floating license
+
+    pavlova host-rtl-04 pavlova (v2024.06) (license-server/27000 801), start Mon 7/27 07:00
+    semenova host-rtl-05 semenova (v2024.06) (license-server/27000 802), start Mon 7/27 07:05
+    guseva host-rtl-06 guseva (v2024.06) (license-server/27000 803), start Mon 7/27 07:10
+    belova host-rtl-07 belova (v2024.06) (license-server/27000 804), start Mon 7/27 07:15
+    orlova host-rtl-08 orlova (v2024.06) (license-server/27000 805), start Mon 7/27 07:20
+    alexandrova host-rtl-09 alexandrova (v2024.06) (license-server/27000 806), start Mon 7/27 07:25
+    dmitrieva host-rtl-10 dmitrieva (v2024.06) (license-server/27000 807), start Mon 7/27 07:30
+    egorova host-rtl-11 egorova (v2024.06) (license-server/27000 808), start Mon 7/27 07:35
+    zaitseva host-rtl-12 zaitseva (v2024.06) (license-server/27000 809), start Mon 7/27 07:40
+    ilyina host-rtl-13 ilyina (v2024.06) (license-server/27000 810), start Sat 7/25 09:00
+
+
+Users of SpyGlass:  (Total of 6 licenses issued;  Total of 3 licenses in use)
+
+  "SpyGlass" v2024.06, vendor: snpslmd
+  floating license
+
+    kozlova host-rtl-14 kozlova (v2024.06) (license-server/27000 901), start Mon 7/27 08:15
+    leonova host-rtl-15 leonova (v2024.06) (license-server/27000 902), start Mon 7/27 08:20
+    maksimova host-rtl-16 maksimova (v2024.06) (license-server/27000 903), start Mon 7/27 08:25
+
+
+Users of Genus:  (Total of 8 licenses issued;  Total of 8 licenses in use)
+
+  "Genus" v2024.09, vendor: cdslmd
+  floating license
+
+    nikolaeva host-rtl-17 nikolaeva (v2024.09) (license-server/27000 1001), start Mon 7/27 07:10
+    oreshkina host-rtl-18 oreshkina (v2024.09) (license-server/27000 1002), start Mon 7/27 07:15
+    popova host-rtl-19 popova (v2024.09) (license-server/27000 1003), start Mon 7/27 07:20
+    romanova host-rtl-20 romanova (v2024.09) (license-server/27000 1004), start Mon 7/27 07:25
+    stepanova host-rtl-21 stepanova (v2024.09) (license-server/27000 1005), start Mon 7/27 07:30
+    timofeeva host-rtl-22 timofeeva (v2024.09) (license-server/27000 1006), start Mon 7/27 07:35
+    ulyanova host-rtl-23 ulyanova (v2024.09) (license-server/27000 1007), start Mon 7/27 07:40
+    vasilieva host-rtl-24 vasilieva (v2024.09) (license-server/27000 1008), start Sun 7/26 10:00

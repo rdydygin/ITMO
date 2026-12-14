@@ -1,0 +1,7 @@
+feature,vendor,user,host,handle,start_raw,start_iso,duration_hours,duration_hm,started_before_monday,is_dead,session_status
+Calibre,saltd,mironov,host-pd-05,305,Fri 7/24 16:20,2026-07-24 16:20,64.67,64ч 40м,True,True,dead
+VCS,snpslmd,lebedev,host-ver-09,112,Fri 7/24 17:30,2026-07-24 17:30,63.5,63ч 30м,True,True,dead
+VCS,snpslmd,sokolov,host-ver-10,113,Fri 7/24 18:15,2026-07-24 18:15,62.75,62ч 45м,True,True,dead
+DesignCompiler,snpslmd,ilyina,host-rtl-13,810,Sat 7/25 09:00,2026-07-25 09:00,48.0,48ч 00м,True,True,dead
+VCS,snpslmd,pavlov,host-ver-11,114,Sat 7/25 11:00,2026-07-25 11:00,46.0,46ч 00м,True,True,dead
+Genus,cdslmd,vasilieva,host-rtl-24,1008,Sun 7/26 10:00,2026-07-26 10:00,23.0,23ч 00м,True,False,borderline_weekend

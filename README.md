@@ -74,3 +74,5 @@
 * [Моделирование](Semester5/Modeling)
 
 * [Операционные системы](Semester5/OS-new)
+
+* [Организация современной информационной инфраструктуры предприятия микроэлектроники](Semester5/MicroelectronicsITInfrastructure)

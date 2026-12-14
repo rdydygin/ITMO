@@ -1,0 +1,11 @@
+feature,vendor,version,total,in_use,available,utilization_pct,active_sessions,dead_sessions,borderline_weekend_sessions,weekend_sessions,queued,status
+VCS,snpslmd,v2024.06,20,18,2,90.0,15,3,0,3,0,high
+Xcelium,cdslmd,v2024.09,15,15,0,100.0,15,0,0,0,0,exhausted
+Calibre,saltd,v2024.03,8,5,3,62.5,4,1,0,1,0,moderate
+PrimeTime,snpslmd,v2024.06,6,6,0,100.0,6,0,0,0,0,exhausted
+Innovus,cdslmd,v2024.09,12,4,8,33.33,4,0,0,0,0,underutilized
+Virtuoso,cdslmd,v2024.06,5,5,0,100.0,5,0,0,0,0,exhausted
+Questa,saltd,v2024.03,4,2,2,50.0,2,0,0,0,0,moderate
+DesignCompiler,snpslmd,v2024.06,10,10,0,100.0,9,1,0,1,0,exhausted
+SpyGlass,snpslmd,v2024.06,6,3,3,50.0,3,0,0,0,0,moderate
+Genus,cdslmd,v2024.09,8,8,0,100.0,7,0,1,1,0,exhausted
