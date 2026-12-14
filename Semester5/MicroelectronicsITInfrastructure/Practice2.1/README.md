@@ -13,6 +13,8 @@
 * `results/summary.json` — агрегированные данные для отчёта.
 * `results/utilization.svg` — диаграмма загрузки лицензионного пула.
 * `report.typ` и `report.pdf` — оформленный отчёт по Практике 2.1.
+* `presentation.html` и `presentation.pdf` — презентация: 9 слайдов 16:9, тёмная тема, JetBrains Mono, иконки lucide-react (листать стрелками ←/→).
+* `presentation/` — исходники презентации (React + Vite + lucide-react) и скрипт рендера PDF; сборка в один самодостаточный HTML, подробности — в `presentation/README.md`.
 * `materials/` — исходное задание (`Задания практики 2.1.docx`) и презентация (`Лекция_5_Управление_EDA_лицензиями_v2.pptx`).
 
 ## Воспроизведение и проверка

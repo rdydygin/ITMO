@@ -1,0 +1,820 @@
+/* Практика 2.1 · Презентация. Минимализм, тёмная тема, моноширинный JetBrains Mono. */
+:root {
+  --bg: #0a0a0c;
+  --panel: #111114;
+  --panel-2: #15151a;
+  --line: #232329;
+  --line-2: #2e2e37;
+  --text: #ececf1;
+  --muted: #9a9aa4;
+  --faint: #61616b;
+  --amber: #ffb224;
+  --amber-dim: #8a6a2a;
+  --green: #5fd68a;
+  --red: #ff5d47;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+}
+
+body {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* ---------- каркас деки ---------- */
+
+.deck {
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+.deck::-webkit-scrollbar {
+  display: none;
+}
+.deck.no-snap {
+  scroll-snap-type: none;
+}
+
+.slide {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 5vh 5.5vw 4vh;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--text);
+  z-index: 100;
+  transition: width 0.35s ease;
+}
+
+.nav-hint {
+  position: fixed;
+  right: 1.5vw;
+  bottom: 1.6vh;
+  z-index: 100;
+  font-size: 1.25vh;
+  letter-spacing: 0.14em;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+
+/* ---------- шапка и подвал слайда ---------- */
+
+.slide-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2vw;
+  padding-bottom: 1.8vh;
+  border-bottom: 1px solid var(--line);
+  flex: 0 0 auto;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  font-size: 1.3vh;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kicker svg {
+  width: 1.7vh;
+  height: 1.7vh;
+  color: var(--faint);
+}
+
+.pageno {
+  font-size: 1.3vh;
+  letter-spacing: 0.22em;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.slide-foot {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 2vw;
+  padding-top: 1.6vh;
+  border-top: 1px solid var(--line);
+  font-size: 1.15vh;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.slide-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.6vh 0;
+}
+
+h2.slide-title {
+  font-size: 4.4vh;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.2vh;
+}
+
+.lead {
+  font-size: 1.9vh;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 62ch;
+}
+.lead strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ---------- титульный слайд ---------- */
+
+.hero {
+  justify-content: center;
+}
+
+.hero-kicker {
+  font-size: 1.35vh;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3.2vh;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.hero-kicker::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.hero-title {
+  font-size: 9.2vh;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+.hero-title .thin {
+  color: var(--faint);
+  font-weight: 400;
+}
+
+.hero-sub {
+  margin-top: 2.6vh;
+  font-size: 2.1vh;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 58ch;
+}
+.hero-sub strong {
+  color: var(--text);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1vh 1vw;
+  margin-top: 3.4vh;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  padding: 0.9vh 1.1vw;
+  font-size: 1.45vh;
+  color: var(--muted);
+}
+.chip svg {
+  width: 1.8vh;
+  height: 1.8vh;
+  color: var(--text);
+}
+.chip b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  margin-top: 5vh;
+}
+.stat {
+  padding: 2.2vh 1.4vw 0.4vh 0;
+}
+.stat + .stat {
+  border-left: 1px solid var(--line);
+  padding-left: 1.4vw;
+}
+.stat-num {
+  font-size: 5.2vh;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stat-num.amber {
+  color: var(--amber);
+}
+.stat-lab {
+  margin-top: 0.9vh;
+  font-size: 1.25vh;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  line-height: 1.5;
+}
+
+/* ---------- панели, сетки, списки ---------- */
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 2.4vh 1.6vw;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font-size: 1.3vh;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.8vh;
+}
+.panel-title svg {
+  width: 1.9vh;
+  height: 1.9vh;
+  color: var(--text);
+}
+.panel-title b {
+  color: var(--text);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6vh 1.4vw;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6vh 1.4vw;
+}
+
+.vendor-name {
+  font-size: 2.6vh;
+  font-weight: 700;
+}
+.vendor-sub {
+  font-size: 1.35vh;
+  color: var(--faint);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0.6vh 0 1.4vh;
+}
+.vendor-feats {
+  font-size: 1.55vh;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.vendor-feats b {
+  color: var(--text);
+}
+
+.task-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2vw;
+  padding: 1.5vh 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.75vh;
+}
+.task-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0.4vh;
+}
+.task-row:first-child {
+  padding-top: 0.4vh;
+}
+.task-no {
+  font-size: 1.3vh;
+  color: var(--amber);
+  letter-spacing: 0.1em;
+  min-width: 3ch;
+}
+.task-row .t {
+  font-weight: 700;
+}
+.task-row .d {
+  color: var(--muted);
+  font-size: 1.45vh;
+}
+
+/* ---------- полосы загрузки ---------- */
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35vh;
+  margin-top: 2.4vh;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: 13.5rem 1fr 8.5rem;
+  align-items: center;
+  gap: 1.4vw;
+  font-size: 1.55vh;
+}
+.bar-name {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.bar-name .v {
+  color: var(--faint);
+  font-weight: 400;
+  font-size: 1.25vh;
+}
+.bar-track {
+  height: 1.15vh;
+  background: var(--line);
+  position: relative;
+}
+.bar-track > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--faint);
+}
+.bar-track > i.high {
+  background: var(--text);
+}
+.bar-track > i.exhausted {
+  background: var(--amber);
+}
+.bar-track > i.under {
+  background: var(--green);
+}
+.bar-val {
+  color: var(--muted);
+  font-size: 1.4vh;
+  text-align: right;
+  white-space: nowrap;
+}
+.bar-val b {
+  color: var(--text);
+}
+
+.legend {
+  display: flex;
+  gap: 2vw;
+  margin-top: 2vh;
+  font-size: 1.25vh;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.legend i {
+  display: inline-block;
+  width: 1.6vh;
+  height: 1.6vh;
+  margin-right: 0.5em;
+  vertical-align: -0.25vh;
+}
+
+/* ---------- теги и строки-списки ---------- */
+
+.tag {
+  display: inline-block;
+  border: 1px solid var(--line-2);
+  padding: 0.35vh 0.7vw;
+  font-size: 1.2vh;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.tag.bad {
+  color: var(--amber);
+  border-color: var(--amber-dim);
+}
+.tag.dead {
+  color: var(--red);
+  border-color: #6e2f26;
+}
+.tag.ok {
+  color: var(--green);
+  border-color: #2c5a3a;
+}
+
+.feat-list {
+  display: flex;
+  flex-direction: column;
+}
+.feat-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5vw;
+  padding: 1.5vh 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.8vh;
+}
+.feat-line:last-child {
+  border-bottom: none;
+}
+.feat-line .n {
+  font-weight: 700;
+}
+.feat-line .n .v {
+  color: var(--faint);
+  font-weight: 400;
+  font-size: 1.3vh;
+}
+.feat-line .c {
+  color: var(--muted);
+  font-size: 1.5vh;
+  white-space: nowrap;
+}
+.feat-line .c b {
+  color: var(--text);
+}
+
+/* ---------- конвейер парсера ---------- */
+
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.2vw;
+  margin-top: 0.6vh;
+}
+.step {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 2.2vh 1.2vw;
+  position: relative;
+}
+.step-no {
+  font-size: 1.2vh;
+  color: var(--faint);
+  letter-spacing: 0.18em;
+}
+.step svg {
+  width: 3.4vh;
+  height: 3.4vh;
+  margin: 1.4vh 0 1.2vh;
+  color: var(--text);
+}
+.step.hot svg {
+  color: var(--amber);
+}
+.step h3 {
+  font-size: 1.85vh;
+  font-weight: 700;
+  margin-bottom: 0.7vh;
+}
+.step p {
+  font-size: 1.35vh;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.step-arrow {
+  position: absolute;
+  right: -1.05vw;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--faint);
+  z-index: 2;
+}
+.step-arrow svg {
+  width: 2vh;
+  height: 2vh;
+  margin: 0;
+}
+
+.term {
+  border: 1px solid var(--line);
+  background: #0c0c0f;
+  padding: 2vh 1.4vw;
+  font-size: 1.5vh;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+.term .prompt {
+  color: var(--green);
+}
+.term .dim {
+  color: var(--faint);
+}
+.term .amber {
+  color: var(--amber);
+}
+.term .white {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.out-file {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9vw;
+  padding: 0.95vh 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.5vh;
+}
+.out-file:last-child {
+  border-bottom: none;
+}
+.out-file svg {
+  width: 1.8vh;
+  height: 1.8vh;
+  color: var(--muted);
+  align-self: center;
+  flex: 0 0 auto;
+}
+.out-file .p {
+  color: var(--text);
+}
+.out-file .d {
+  color: var(--faint);
+  font-size: 1.3vh;
+}
+
+/* ---------- таблицы мёртвых сессий и перегрузки ---------- */
+
+.tbl-head,
+.tbl-row {
+  display: grid;
+  align-items: center;
+  gap: 1.2vw;
+}
+.tbl-head {
+  font-size: 1.2vh;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+  padding-bottom: 1.2vh;
+  border-bottom: 1px solid var(--line-2);
+}
+.tbl-row {
+  padding: 1.45vh 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.65vh;
+}
+.tbl-row:last-child {
+  border-bottom: none;
+}
+.tbl-dead {
+  grid-template-columns: 1.1fr 1.15fr 1.25fr 1.15fr 0.95fr 1.15fr;
+}
+.tbl-peak {
+  grid-template-columns: 1.25fr 0.85fr 1.2fr 2.1fr;
+}
+.tbl-row .u {
+  font-weight: 700;
+}
+.tbl-row .muted {
+  color: var(--muted);
+}
+.tbl-row .dur {
+  font-weight: 700;
+}
+.tbl-row .dur.dead {
+  color: var(--red);
+}
+.tbl-row .dur.warn {
+  color: var(--amber);
+}
+.tbl-row .act {
+  color: var(--muted);
+  font-size: 1.45vh;
+  line-height: 1.5;
+}
+.tbl-row .act b {
+  color: var(--text);
+}
+
+.mini-bar {
+  display: block;
+  height: 0.8vh;
+  background: var(--line);
+  position: relative;
+  margin-top: 0.7vh;
+}
+.mini-bar > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--amber);
+}
+
+.banner {
+  display: flex;
+  gap: 1vw;
+  align-items: flex-start;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--amber);
+  background: var(--panel);
+  padding: 1.8vh 1.4vw;
+  font-size: 1.55vh;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 2.2vh;
+}
+.banner svg {
+  width: 2.4vh;
+  height: 2.4vh;
+  color: var(--amber);
+  flex: 0 0 auto;
+  margin-top: 0.2vh;
+}
+.banner b {
+  color: var(--text);
+}
+.banner code {
+  font-family: var(--mono);
+  color: var(--text);
+}
+
+/* ---------- рекомендации ---------- */
+
+.recs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5vh 1.2vw;
+}
+.rec {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 2vh 1.2vw;
+}
+.rec svg {
+  width: 2.8vh;
+  height: 2.8vh;
+  color: var(--text);
+  margin-bottom: 1.2vh;
+}
+.rec.first svg {
+  color: var(--red);
+}
+.rec h3 {
+  font-size: 1.6vh;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 0.8vh;
+}
+.rec p {
+  font-size: 1.32vh;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.rec p b {
+  color: var(--text);
+}
+
+/* ---------- вывод и финал ---------- */
+
+.big-statement {
+  font-size: 4.6vh;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  max-width: 30ch;
+}
+.big-statement .amber {
+  color: var(--amber);
+}
+.big-statement .dim {
+  color: var(--faint);
+  font-weight: 400;
+}
+
+.thesis-row {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1.4vw;
+  padding: 1.7vh 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.thesis-row:last-child {
+  border-bottom: none;
+}
+.thesis-row svg {
+  width: 2.6vh;
+  height: 2.6vh;
+  color: var(--text);
+  align-self: center;
+}
+.thesis-row .t {
+  font-size: 1.9vh;
+  font-weight: 700;
+}
+.thesis-row .d {
+  font-size: 1.5vh;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: 0.5vh;
+}
+
+.end-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2vw;
+  margin-top: 3vh;
+}
+.end-q {
+  font-size: 2.4vh;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+code.cmd {
+  font-family: var(--mono);
+  font-size: 1.5vh;
+  color: var(--muted);
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  padding: 1vh 1vw;
+  white-space: nowrap;
+}
+code.cmd b {
+  color: var(--text);
+}
+
+/* ---------- печать: каждый слайд — страница 16:9 ---------- */
+
+@page {
+  size: 13.333in 7.5in;
+  margin: 0;
+}
+
+@media print {
+  body {
+    overflow: visible;
+  }
+  .deck {
+    height: auto;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    page-break-after: always;
+    break-after: page;
+    scroll-snap-align: none;
+  }
+  .slide:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .progress,
+  .nav-hint {
+    display: none;
+  }
+}
